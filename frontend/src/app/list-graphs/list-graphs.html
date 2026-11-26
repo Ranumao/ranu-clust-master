@@ -1,0 +1,33 @@
+<div class="page">
+  <h2>{{ 'list.title' | translate }}</h2>
+
+  <span>{{ 'list.addTestGraph' | translate }}</span>
+  <div class="input-group input-group-sm search-box">
+    <div class="input-group-prepend">
+      <span class="input-group-text"><i class="fas fa-search" aria-hidden="true"></i></span>
+    </div>
+    <input name="searchText" [(ngModel)]="searchText" [placeholder]="'list.search' | translate"
+           class="form-control" [attr.aria-label]="'list.search' | translate">
+  </div>
+
+  <h5 class="icon-label section-title"><i class="fas fa-database" aria-hidden="true"></i>{{ 'list.saved' | translate }}</h5>
+  <ul class="list-group">
+    @for (graph of graphs() | filter: searchText(); track graph.keyUrl) {
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <a [routerLink]="['/viewGraph', graph.keyUrl]">{{ graph.name }}</a>
+        <i class="fas fa-trash-alt icon-action" role="button" tabindex="0"
+           [title]="'list.delete' | translate" [attr.aria-label]="'list.delete' | translate"
+           (click)="deleteGraph(graph.keyUrl)" (keydown.enter)="deleteGraph(graph.keyUrl)"></i>
+      </li>
+    }
+  </ul>
+
+  <h5 class="icon-label section-title"><i class="fas fa-book" aria-hidden="true"></i>{{ 'list.library' | translate }}</h5>
+  <ul class="list-group">
+    @for (graph of library() | filter: searchText(); track graph.name) {
+      <li class="list-group-item" [title]="graph.help || ''">
+        <a [routerLink]="['/viewGraph', graph.name]">{{ graph.name }}</a>
+      </li>
+    }
+  </ul>
+</div>

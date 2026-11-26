@@ -1,0 +1,19 @@
+<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.2.15/angular.min.js"></script>
+
+
+<body ng-controller="MainCntl" >
+---code
+<div ng-controller="SearchCtrl">
+     <form class="well form-search">
+     <div class="ui-widget">
+          <label for="tags"></label>
+          <a ng-click="search()"><input type="image" src="../../images/search1.png" class="searchbox_submit" /></a>
+          <input ng-model="keywords" placeholder="Shadow Search" id="tags" class="input-medium search-query rounded" /> 
+     </div>
+     </form>
+</div>
+---code
+<p ng-model="result">
+     {{result}}
+</p>
+</body>

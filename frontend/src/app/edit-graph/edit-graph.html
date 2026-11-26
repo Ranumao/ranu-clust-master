@@ -1,0 +1,43 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/listGraphs">{{ 'common.list' | translate }}</a></li>
+    <li class="breadcrumb-item"><a [routerLink]="['/viewGraph', key()]">{{ graphName() || key() }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ 'edit.edition' | translate }}</li>
+  </ol>
+</nav>
+
+<ul class="nav nav-tabs" role="tablist">
+  <li class="nav-item">
+    <button type="button" class="nav-link" role="tab" [class.active]="tab() === 'general'"
+            [attr.aria-selected]="tab() === 'general'" (click)="tab.set('general')">{{ 'edit.generalities' | translate }}</button>
+  </li>
+  <li class="nav-item">
+    <button type="button" class="nav-link" role="tab" [class.active]="tab() === 'nodes'"
+            [attr.aria-selected]="tab() === 'nodes'" (click)="tab.set('nodes')">{{ 'edit.nodes' | translate }}</button>
+  </li>
+  <li class="nav-item">
+    <button type="button" class="nav-link" role="tab" [class.active]="tab() === 'links'"
+            [attr.aria-selected]="tab() === 'links'" (click)="tab.set('links')">{{ 'edit.linksWeights' | translate }}</button>
+  </li>
+</ul>
+
+<div class="tab-body" role="tabpanel">
+  @switch (tab()) {
+    @case ('general') {
+      <input name="graphName" class="form-control graph-name" [(ngModel)]="graphName"
+             [placeholder]="'edit.graphName' | translate" [attr.aria-label]="'edit.graphName' | translate">
+    }
+    @case ('nodes') {
+      <h2>{{ 'edit.nodes' | translate }}</h2>
+      <ag-grid-angular class="grid" [theme]="theme" [rowData]="nodes()"
+                       [columnDefs]="nodeColumnDefs()" [defaultColDef]="defaultColDef" />
+    }
+    @case ('links') {
+      <h2>{{ 'edit.linksWeights' | translate }}</h2>
+      <ag-grid-angular class="grid" [theme]="theme" [rowData]="links()"
+                       [columnDefs]="linkColumnDefs()" [defaultColDef]="defaultColDef" />
+    }
+  }
+</div>
+
+<button type="button" class="btn btn-primary icon-label" (click)="saveGraph()"><i class="fas fa-save" aria-hidden="true"></i>{{ 'edit.save' | translate }}</button>

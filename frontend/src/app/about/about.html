@@ -1,0 +1,34 @@
+<div class="about">
+  <p>
+    {{ 'about.madeBy' | translate }}
+    <a href="https://www.linkedin.com/in/davidcombe/" target="_blank" rel="noopener noreferrer"
+       [title]="'about.linkedin' | translate"><i class="fab fa-linkedin" aria-hidden="true"></i> David Combe</a>
+    {{ 'about.using' | translate }}
+  </p>
+  <p>
+    <a href="https://github.com/Ranumao/ranu-clust" target="_blank" rel="noopener noreferrer"
+       [title]="'about.githubTitle' | translate"><i class="fab fa-github" aria-hidden="true"></i> {{ 'about.github' | translate }}</a>
+  </p>
+
+  <h6>{{ 'about.backend' | translate }}</h6>
+  <ul>
+    <li>Flask 3.1.3 (Werkzeug 3.1.9)</li>
+    <li>NetworkX 3.4.2</li>
+    <li>NumPy 2.2.6</li>
+    <li>SciPy 1.15.3</li>
+    <li>google-cloud-ndb 2.7.1</li>
+    <li>{{ 'about.louvain' | translate }}</li>
+  </ul>
+
+  <h6>{{ 'about.frontend' | translate }}</h6>
+  <ul>
+    <li>Angular {{ angularVersion }}</li>
+    <li>TypeScript 6.0</li>
+    <li>RxJS 7.8</li>
+    <li>D3 7.9.2</li>
+    <li>Bootstrap 4.3.1</li>
+    <li>AG Grid 36.3.0</li>
+    <li>ngx-translate 18.1.0</li>
+    <li>Font Awesome 5.15.4</li>
+  </ul>
+</div>

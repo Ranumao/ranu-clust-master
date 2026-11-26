@@ -1,0 +1,10 @@
+node_modules/
+*.pyc
+__pycache__/
+venv
+.venv/
+lib
+local_data/
+_py2_backup/
+_frontend_ng7_backup/
+frontend/.angular/

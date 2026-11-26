@@ -1,0 +1,38 @@
+<html>
+<script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.15/angular.min.js"></script>
+<body>
+
+<script>
+var myApp = angular.module('myApp',[]);
+
+myApp.controller('myController', function($scope, $http){
+    $scope.content = "Coucou" ;  
+     /*$scope.search = function() {        
+            $http({method: 'JSONP', url: "graph.json"}).
+              success(function(data, status) {
+                $scope.content = data.entries;
+              }).
+              error(function(data, status) {
+                console.log(data || "Request failed");
+            });     
+     };*/
+});
+
+
+
+alert(content);
+</script>
+
+<div ng-controller="myApp">
+  {{ content }}
+</div>
+
+ABC
+
+
+
+</body>
+
+
+
+</html>

@@ -1,0 +1,28 @@
+<nav class="navbar navbar-expand navbar-light bg-light">
+  <a class="navbar-brand icon-label" routerLink="/"><i class="fas fa-project-diagram" aria-hidden="true"></i>Ranuclust</a>
+  <ul class="navbar-nav mr-auto">
+    <li class="nav-item">
+      <a class="nav-link icon-label" routerLink="/listGraphs"><i class="fas fa-list" aria-hidden="true"></i>{{ 'nav.list' | translate }}</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link icon-label" routerLink="/"><i class="fas fa-eye" aria-hidden="true"></i>{{ 'nav.view' | translate }}</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link icon-label" routerLink="/about"><i class="fas fa-info-circle" aria-hidden="true"></i>{{ 'nav.about' | translate }}</a>
+    </li>
+  </ul>
+  <div class="language-picker">
+    <label for="language-select" class="mb-0 mr-1 text-muted" [title]="'nav.language' | translate">
+      <i class="fas fa-language" aria-hidden="true"></i>
+      <span class="sr-only">{{ 'nav.language' | translate }}</span>
+    </label>
+    <select id="language-select" class="custom-select custom-select-sm"
+            [ngModel]="language.current()" (ngModelChange)="language.use($event)">
+      @for (l of language.languages; track l.code) {
+        <option [value]="l.code">{{ l.label }}</option>
+      }
+    </select>
+  </div>
+</nav>
+<router-outlet />
+<app-notifications />

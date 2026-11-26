@@ -1,0 +1,449 @@
+<head>
+
+
+	<style>		 
+		html, body {
+			width: 100%;
+			height: 100%;
+			font-family: monospace;
+		}
+		#sketch {
+			border: 10px solid gray;
+			height: 70%;
+		}
+	</style>
+
+</head>
+
+<script>
+
+
+
+function suivante(dic, indice){
+    if (indice >=points.length){
+        return;
+    }
+    for(var ii=0;ii<=Math.sqrt(points.length);ii++){
+        dic[indice]=ii;
+        var thisModInertie=modInertie(dic, res2);
+        //alert("part"+dic+"  "+thisModInertie+"  "+currentMod);
+        if (thisModInertie>currentMod){
+            currentMod = thisModInertie;
+            for (var i=0;i<points.length;i++){
+                repeindrePoint(points[i][0],points[i][1],couleurs[dic[i]%couleurs.length]);
+            }
+        }
+        
+        suivante(dic, indice+1);
+        
+    }
+    
+}
+
+function boucle(){
+
+    var dic=Array(points.length);
+    suivante(dic, 0);
+    //alert("end");
+
+
+    /*for (var ii=0;ii<0;ii++){
+    //while(1)
+        
+            
+            if (points.length>1){
+                //var kCarre=range(1,(points.length+1)*(points.length+1));
+                
+                //var arr = [1, 2, 3, 4, 5];
+                //array length = 5;
+
+                var rand = Math.random()*((points.length+1)*(points.length+1));
+                //rand = 0.9999;
+                //rand *= kCarre.length; //(5)
+                //rand = 4.9995
+                //rand = Math.floor(rand);
+                
+                //kCarre2=kCarre[rand];
+                kCarre2=Math.floor(rand);
+                var k=Math.min(Math.floor(Math.sqrt(kCarre2)), 5);
+                
+                //alert("k"+k);
+                
+                //var kCarre2 = random.choice(kCarre);
+                //var k=min(math.floor(math.sqrt(float(kCarre2))), 5);
+                
+                //k = int(k);
+                var dic=Array(points.length);
+                for (var i=0; i<points.length; i++){   // in range(len(valeurs)):
+                    //var rand2 = Math.random();
+                    //rand2 *= k;
+                    //rand2 = Math.floor(Math.random()*k);
+                    dic[i]=Math.floor(Math.random()*k);
+                    //alert(dic);
+                }
+                //alert("WWW"+dic);
+                
+                //np.zeros([len(valeurs)],int)
+                //dic=Array();
+                
+                
+                var thisModInertie=modInertie(dic, res2)
+                //alert("part"+dic+"  "+thisModInertie+"  "+currentMod);
+                if (thisModInertie>currentMod){
+                    currentMod = thisModInertie;
+                    for (var i=0;i<points.length;i++){
+                        repeindrePoint(points[i][0],points[i][1],couleurs[dic[i]]);
+                    }
+                }
+            }
+            
+        
+    }*/
+}
+
+
+
+
+
+</script>
+
+
+
+
+
+
+<body>
+
+<div id="state">
+Ready
+</div>
+<div id="sketch">
+	<canvas id="paint"></canvas>
+</div>
+
+<div id="log">
+a
+</div>
+
+
+
+<!-- 
+(function() {
+	var canvas = document.querySelector('#paint');
+	var ctx = canvas.getContext('2d');
+	
+	var sketch = document.querySelector('#sketch');
+	var sketch_style = getComputedStyle(sketch);
+	canvas.width = parseInt(sketch_style.getPropertyValue('width'));
+	canvas.height = parseInt(sketch_style.getPropertyValue('height'));
+
+	var mouse = {x: 0, y: 0};
+	var last_mouse = {x: 0, y: 0};
+	
+	/* Mouse Capturing Work */
+	canvas.addEventListener('mousemove', function(e) {
+		last_mouse.x = mouse.x;
+		last_mouse.y = mouse.y;
+		
+		mouse.x = e.pageX - this.offsetLeft;
+		mouse.y = e.pageY - this.offsetTop;
+	}, false);
+	
+	
+	/* Drawing on Paint App */
+	ctx.lineWidth = 5;
+	ctx.lineJoin = 'round';
+	ctx.lineCap = 'round';
+	ctx.strokeStyle = 'blue';
+	
+	/*canvas.addEventListener('mousedown', function(e) {
+		ctx.
+        ctx.beginPath();
+        ctx.arc(last_mouse.x, last_mouse.y, 4, 0, 2 * Math.PI, true);
+        ctx.stroke();
+        canvas.addEventListener('mousemove', onPaint, false);
+	}, false);*/
+	
+	canvas.addEventListener('mouseup', function() {
+        mouse
+        
+        
+        
+        
+        
+		canvas.removeEventListener('mousemove', onPaint, false);
+	}, false);
+	
+	var onPaint = function() {
+		ctx.beginPath();
+		ctx.moveTo(last_mouse.x, last_mouse.y);
+		ctx.lineTo(mouse.x, mouse.y);
+		ctx.closePath();
+		ctx.stroke();
+	};
+	
+}()); -->
+
+
+<script>
+//(function() {
+
+
+    var range = function(start, end, step) {
+        var range = [];
+        var typeofStart = typeof start;
+        var typeofEnd = typeof end;
+
+        if (step === 0) {
+            throw TypeError("Step cannot be zero.");
+        }
+
+        if (typeofStart == "undefined" || typeofEnd == "undefined") {
+            throw TypeError("Must pass start and end arguments.");
+        } else if (typeofStart != typeofEnd) {
+            throw TypeError("Start and end arguments must be of same type.");
+        }
+
+        typeof step == "undefined" && (step = 1);
+
+        if (end < start) {
+            step = -step;
+        }
+
+        if (typeofStart == "number") {
+
+            while (step > 0 ? end >= start : end <= start) {
+                range.push(start);
+                start += step;
+            }
+
+        } else if (typeofStart == "string") {
+
+            if (start.length != 1 || end.length != 1) {
+                throw TypeError("Only strings with one character are supported.");
+            }
+
+            start = start.charCodeAt(0);
+            end = end.charCodeAt(0);
+
+            while (step > 0 ? end >= start : end <= start) {
+                range.push(String.fromCharCode(start));
+                start += step;
+            }
+
+        } else {
+            throw TypeError("Only string and number types are supported");
+        }
+
+        return range;
+
+    }
+
+
+
+    var points = new Array();
+    var res2 = new Array();
+    var couleurs=["red","green","yellow", "brown","blue", "purple", "pink","orange"];
+    var currentMod = -99999999;
+    
+	var canvas = document.querySelector('#paint');
+	var ctx = canvas.getContext('2d');
+	
+	var sketch = document.querySelector('#sketch');
+	var sketch_style = getComputedStyle(sketch);
+	canvas.width = parseInt(sketch_style.getPropertyValue('width'));
+	canvas.height = parseInt(sketch_style.getPropertyValue('height'));
+
+	var mouse = {x: 0, y: 0};
+	var last_mouse = {x: 0, y: 0};
+	
+	/* Mouse Capturing Work */
+	canvas.addEventListener('mousemove', function(e) {
+		last_mouse.x = mouse.x;
+		last_mouse.y = mouse.y;
+		
+		mouse.x = e.pageX - this.offsetLeft;
+		mouse.y = e.pageY - this.offsetTop;
+	}, false);
+	
+	
+	/* Drawing on Paint App */
+	ctx.lineWidth = 5;
+	ctx.lineJoin = 'round';
+	ctx.lineCap = 'round';
+	ctx.strokeStyle = 'blue';
+	
+	//canvas.addEventListener('mousedown', function(e) {
+	//	canvas.addEventListener('mousemove', onPaint, false);
+	//}, false);
+	
+	canvas.addEventListener('mouseup', function() {
+        onPaint();
+		//canvas.removeEventListener('mousemove', onPaint, false);
+	}, false);
+	
+	var onPaint = function() {
+        document.getElementById("state").innerText = "Please wait...";
+        ctx.beginPath();
+        ctx.arc(last_mouse.x, last_mouse.y, 4, 0, 2 * Math.PI, true);
+    
+		//ctx.beginPath();
+		//ctx.moveTo(last_mouse.x, last_mouse.y);
+		//ctx.lineTo(mouse.x, mouse.y);
+		//ctx.closePath();
+		ctx.stroke();
+        
+        
+        
+        // ajoute le point dans le tableau
+        points.push(new Array(last_mouse.x, last_mouse.y, -1));
+        //alert(points[0]);
+        
+        
+        //alert(last_mouse.x +","+ last_mouse.y);
+        //alert(points);
+        //alert(document.getElementById("log").innerText);
+        //last_mouse.x +","+ last_mouse.y;
+        
+        
+        
+        // debut algo
+        var carresDist = new Array();//points.length);
+        var inertias = new Array(points.length);
+        var inertieDouble = 0;
+        
+        out = "";
+        
+        for (i=0;i<points.length;i++){
+            var line = new Array(points.length);
+            theSum = 0.0;
+            for (j=0;j<points.length;j++){
+                
+                line[j] = (points[i][0]-points[j][0])*(points[i][0]-points[j][0]) + (points[i][1]-points[j][1])*(points[i][1]-points[j][1]);
+                theSum = theSum + line[j];
+                out = out+line[j] +";";
+                //alert(line);
+            }
+            inertias[i] = theSum;
+            inertieDouble = inertieDouble + theSum;
+            out = out+"\n";
+            carresDist.push(line);
+        }
+        out = out + inertias;
+        
+        //alert("carre"+carresDist)
+        
+        
+        for (i=0;i<points.length;i++){
+            for (j=0;j<points.length;j++){
+                carresDist[i][j] = carresDist[i][j]/inertieDouble;
+            }
+        }
+        
+        for (j=0;j<points.length;j++){
+                inertias[j] = inertias[j]/inertieDouble;
+        }
+        
+        
+        
+        var carresDistAttendus = new Array();
+        for (i=0;i<points.length;i++){
+            var line = new Array(points.length);
+                
+            for (j=0;j<points.length;j++){
+                line[j] = inertias[j]*inertias[i]
+            
+            }
+            carresDistAttendus.push(line);
+        }
+        
+        
+        
+        
+        // mat des carres attendus
+        
+        out = out +"\n\n";
+        var resSign = "";
+        res2 = new Array();
+        for (i=0;i<points.length;i++){
+            var line = new Array(points.length);
+            
+            for (j=0;j<points.length;j++){
+                
+                line[j] = carresDistAttendus[i][j]-carresDist[i][j];
+                
+                if(line[j] >= 0 ){
+                    resSign=resSign+"+";
+                }
+                else{
+                    resSign=resSign+".";
+                
+                }
+                
+            }
+            resSign = resSign + "\n";
+            res2.push(line);
+            out = out + line + "\n";
+        }
+        
+        
+        out = resSign+out;
+        
+        
+        //alert(res2);
+        
+        document.getElementById("log").innerText = out; //carresDist;
+        
+        currentMod = -9999999;
+        boucle();
+        document.getElementById("state").innerText = "Ready";
+	};
+    
+    
+    function modInertie(dicc, res2){
+        var out=0;
+        for (var i=0;i<res2.length;i++){
+            for (var j=0;j<res2.length;j++){
+                if (dicc[i]==dicc[j]){
+                    out = out + res2[i][j] ;
+                }
+            }
+            
+        }
+        //alert("XXXX"+dicc+"\n"+res2+"\n"+out)
+        return out;
+    }
+    
+    
+    
+    
+    var repeindrePoint = function(x,y,couleur) {
+        ctx.strokeStyle = couleur; //'blue';
+        
+        ctx.beginPath();
+        ctx.arc(x,y, 4, 0, 2 * Math.PI, true);
+    
+		//ctx.beginPath();
+		//ctx.moveTo(last_mouse.x, last_mouse.y);
+		//ctx.lineTo(mouse.x, mouse.y);
+		//ctx.closePath();
+		ctx.stroke();
+        
+        ctx.strokeStyle = 'blue';
+	};
+    
+    
+    
+    
+
+    
+    
+	
+//}());
+
+
+</script>
+
+
+
+</body>

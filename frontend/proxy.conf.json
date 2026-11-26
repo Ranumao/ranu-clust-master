@@ -1,0 +1,7 @@
+{
+  "/api": { "target": "http://localhost:5000", "secure": false },
+  "/graph.json": { "target": "http://localhost:5000", "secure": false },
+  "/modifyAreas": { "target": "http://localhost:5000", "secure": false },
+  "/modifyAreaS2": { "target": "http://localhost:5000", "secure": false },
+  "/canvas.html": { "target": "http://localhost:5000", "secure": false }
+}

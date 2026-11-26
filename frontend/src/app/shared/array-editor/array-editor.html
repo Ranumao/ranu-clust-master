@@ -1,0 +1,95 @@
+<div class="array-editor">
+  @if (showJson()) {
+    <textarea class="form-control form-control-sm json" rows="2" spellcheck="false"
+              [class.is-invalid]="jsonError()" [value]="jsonValue()"
+              [attr.aria-label]="name() + ' (JSON)'" (input)="onJson($any($event.target).value)"></textarea>
+    @if (jsonError()) {
+      <div class="invalid-feedback d-block">{{ 'arrayEditor.invalidJson' | translate }}</div>
+    }
+  } @else if (matrix()) {
+    <table class="table table-sm table-bordered matrix mb-1">
+      @if (columns().length) {
+        <thead>
+          <tr>
+            @for (c of columns(); track c) {
+              <th class="text-center">
+                <button type="button" class="btn btn-link btn-sm p-0 icon-action"
+                        [title]="(square() ? 'arrayEditor.removeBlock' : 'arrayEditor.removeColumn') | translate"
+                        [attr.aria-label]="(square() ? 'arrayEditor.removeBlock' : 'arrayEditor.removeColumn') | translate"
+                        [disabled]="columns().length <= 1"
+                        (click)="square() ? removeBlock(c) : removeColumn(c)"><i class="fas fa-times" aria-hidden="true"></i></button>
+              </th>
+            }
+            <th></th>
+          </tr>
+        </thead>
+      }
+      <tbody>
+        @for (row of rows(); track $index; let r = $index) {
+          <tr>
+            @for (cell of row; track $index; let c = $index) {
+              <td>
+                <input class="form-control form-control-sm cell" [class.text-cell]="!numeric()"
+                       [type]="numeric() ? 'number' : 'text'" step="any"
+                       [value]="display(cell)" [attr.aria-label]="name() + '[' + r + '][' + c + ']'"
+                       (change)="setCell(r, c, $any($event.target).value)">
+              </td>
+            }
+            <td class="row-actions">
+              @if (ragged()) {
+                <button type="button" class="btn btn-link btn-sm p-0 mr-2"
+                        [title]="'arrayEditor.addItem' | translate" [attr.aria-label]="'arrayEditor.addItem' | translate"
+                        (click)="addCell(r)"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-link btn-sm p-0 mr-2 icon-action"
+                        [title]="'arrayEditor.removeItem' | translate" [attr.aria-label]="'arrayEditor.removeItem' | translate"
+                        [disabled]="row.length <= 1" (click)="removeLastCell(r)"><i class="fas fa-minus" aria-hidden="true"></i></button>
+              }
+              <button type="button" class="btn btn-link btn-sm p-0 icon-action"
+                      [title]="(square() ? 'arrayEditor.removeBlock' : 'arrayEditor.removeRow') | translate"
+                      [attr.aria-label]="(square() ? 'arrayEditor.removeBlock' : 'arrayEditor.removeRow') | translate"
+                      [disabled]="rows().length <= 1"
+                      (click)="square() ? removeBlock(r) : removeRow(r)"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (square()) {
+      <button type="button" class="btn btn-outline-secondary btn-sm mr-2 icon-label" (click)="addBlock()"><i class="fas fa-plus" aria-hidden="true"></i>{{ 'arrayEditor.addBlock' | translate }}</button>
+    } @else {
+      <button type="button" class="btn btn-outline-secondary btn-sm mr-2 icon-label" (click)="addRow()"><i class="fas fa-plus" aria-hidden="true"></i>{{ 'arrayEditor.addRow' | translate }}</button>
+      @if (columns().length) {
+        <button type="button" class="btn btn-outline-secondary btn-sm mr-2 icon-label" (click)="addColumn()"><i class="fas fa-plus" aria-hidden="true"></i>{{ 'arrayEditor.addColumn' | translate }}</button>
+      }
+    }
+  } @else {
+    <div class="items">
+      @for (item of items(); track $index; let i = $index) {
+        <div class="input-group input-group-sm item">
+          <input class="form-control cell" [class.text-cell]="!numeric()"
+                 [type]="numeric() ? 'number' : 'text'" step="any"
+                 [value]="display(item)" [attr.aria-label]="name() + '[' + i + ']'"
+                 (change)="setItem(i, $any($event.target).value)">
+          <div class="input-group-append">
+            <button type="button" class="btn btn-outline-secondary icon-action"
+                    [title]="'arrayEditor.removeItem' | translate" [attr.aria-label]="'arrayEditor.removeItem' | translate"
+                    (click)="removeItem(i)"><i class="fas fa-times" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      }
+      <button type="button" class="btn btn-outline-secondary btn-sm"
+              [title]="'arrayEditor.addItem' | translate" [attr.aria-label]="'arrayEditor.addItem' | translate"
+              (click)="addItem()"><i class="fas fa-plus" aria-hidden="true"></i></button>
+    </div>
+  }
+
+  @if (tableable()) {
+    <button type="button" class="btn btn-link btn-sm p-0 mode-toggle icon-label" (click)="toggleJson()">
+      @if (jsonMode()) {
+        <i class="fas fa-table" aria-hidden="true"></i>{{ 'arrayEditor.tableMode' | translate }}
+      } @else {
+        <i class="fas fa-code" aria-hidden="true"></i>{{ 'arrayEditor.jsonMode' | translate }}
+      }
+    </button>
+  }
+</div>

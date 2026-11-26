@@ -1,0 +1,74 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/listGraphs">{{ 'common.list' | translate }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ graphName() }}</li>
+  </ol>
+</nav>
+
+@if (key()) {
+<a class="icon-label" [routerLink]="['/editGraph', key()]" [queryParams]="editQueryParams()"><i class="fas fa-pen"
+    aria-hidden="true"></i>{{ 'view.editGraph' | translate }}</a>
+}
+
+@if (generator(); as gen) {
+<div class="card generator-params">
+  <div class="card-body">
+    <h6 class="card-title">
+      {{ 'view.paramsOf' | translate: { name: gen.name } }}
+      <a class="small ml-2 icon-label" href="#" (click)="toggleHelp($event)"><i class="fas fa-question-circle"
+          aria-hidden="true"></i>{{ (showHelp() ? 'view.hideHelp' : 'view.help') | translate }}</a>
+    </h6>
+    @if (helpSummary()) {
+    <p class="small text-muted mb-2">{{ helpSummary() }}</p>
+    }
+    @if (showHelp()) {
+    <pre class="small generator-help">{{ gen.help }}</pre>
+    }
+
+    <form (ngSubmit)="generate()">
+      <div class="form-inline flex-wrap">
+        @for (p of scalarParams(); track p.name) {
+        <div class="form-group mr-3 mb-2">
+          <label class="mr-1 small" [for]="'param-' + p.name">{{ p.name }}</label>
+          @if (isBoolean(p)) {
+          <input type="checkbox" [id]="'param-' + p.name" [name]="p.name" [(ngModel)]="paramValues[p.name]">
+          } @else {
+          <input type="text" class="form-control form-control-sm" [id]="'param-' + p.name" [name]="p.name"
+            [(ngModel)]="paramValues[p.name]" [placeholder]="isString(p) ? '' : 'None'" [size]="isString(p) ? 10 : 8">
+          }
+        </div>
+        }
+      </div>
+      @for (p of arrayParams(); track p.name) {
+      <div class="array-param mb-2" role="group" [attr.aria-label]="p.name">
+        <div class="small mb-1">{{ p.name }}</div>
+        <app-array-editor [name]="p.name" [example]="p.value" [(value)]="paramValues[p.name]" />
+      </div>
+      }
+      <button type="submit" class="btn btn-primary btn-sm mr-2 mb-2 icon-label"><i class="fas fa-sync-alt"
+          aria-hidden="true"></i>{{ 'view.generate' | translate }}</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm mb-2 icon-label" (click)="resetParams()"><i
+          class="fas fa-undo" aria-hidden="true"></i>{{ 'view.exampleValues' | translate }}</button>
+    </form>
+    <p class="small text-muted mb-0" [innerHTML]="'view.hint' | translate"></p>
+  </div>
+</div>
+}
+
+<div class="graph-toolbar small text-muted">
+  <button type="button" class="btn btn-outline-secondary btn-sm mr-2 icon-label" (click)="resetZoom()"><i
+      class="fas fa-crosshairs" aria-hidden="true"></i>{{ 'view.recenter' | translate }}</button>
+  {{ 'view.gestures' | translate }}
+</div>
+<div #canvas class="graph-canvas"></div>
+
+<nav class="navbar fixed-bottom navbar-light bg-light">
+  <a class="nav-link icon-label" href="/?graph_key=abc&method=2ml" (click)="twoModLouvain($event)"><i
+      class="fas fa-layer-group" aria-hidden="true"></i>2modLouvain</a>
+  <a class="nav-link icon-label" href="/?graph_key=abc&method=louvain" (click)="louvain($event)"><i
+      class="fas fa-object-group" aria-hidden="true"></i>Louvain</a>
+  <a class="nav-link" href="/">{{ 'view.defaultGraph' | translate }}</a>
+  <a class="nav-link" href="modifyAreas?graph_key=abc">{{ 'view.modifyGraph' | translate }}</a>
+  <a class="nav-link icon-label" href="graph.json?graph_key=abc"><i class="fas fa-code" aria-hidden="true"></i>JSON</a>
+  <a class="nav-link" href="canvas.html">{{ 'view.onlyAttributes' | translate }}</a>
+</nav>
